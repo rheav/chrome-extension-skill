@@ -16,7 +16,15 @@ Claude Code **skills** are markdown instruction files that give Claude domain-sp
 
 ## Installation
 
-### Option 1: Clone to your global skills directory
+### Option 1: Install as a Plugin (Recommended)
+
+```bash
+claude plugin add rheav/chrome-extension-skill
+```
+
+This installs the skill as a Claude Code plugin, making it available in all sessions.
+
+### Option 2: Clone to your global skills directory
 
 ```bash
 git clone https://github.com/rheav/chrome-extension-skill.git ~/.claude/skills/chrome-extension
@@ -24,7 +32,7 @@ git clone https://github.com/rheav/chrome-extension-skill.git ~/.claude/skills/c
 
 The skill is immediately available in all Claude Code sessions.
 
-### Option 2: Clone to a specific project
+### Option 3: Clone to a specific project
 
 ```bash
 git clone https://github.com/rheav/chrome-extension-skill.git .claude/skills/chrome-extension
@@ -46,22 +54,30 @@ Claude should reference the skill and follow its architecture patterns automatic
 
 ```
 chrome-extension-skill/
-├── SKILL.md                          # Core skill file (338 lines)
-│                                      # Architecture, workflow, principles,
-│                                      # common patterns, troubleshooting
+├── .claude-plugin/
+│   └── plugin.json                    # Plugin metadata for marketplace
 │
-├── references/                        # Deep-dive reference docs (3,650 lines)
-│   ├── project-scaffolding.md         # Project setup, structure, build config
-│   ├── manifest-v3.md                 # Manifest config, permissions, CSP, i18n
-│   ├── chrome-apis.md                 # 12 Chrome API references with examples
-│   ├── messaging-patterns.md          # Cross-context communication patterns
-│   ├── ui-surfaces.md                 # All 6 UI surfaces with code examples
-│   ├── testing.md                     # Vitest setup, mocks, testing strategies
-│   ├── security.md                    # CSP, sanitization, common vulnerabilities
-│   └── publishing.md                  # Packaging, CWS submission, updates
+├── skills/
+│   └── chrome-extension/
+│       ├── SKILL.md                   # Core skill file (338 lines)
+│       │                               # Architecture, workflow, principles,
+│       │                               # common patterns, troubleshooting
+│       │
+│       ├── references/                 # Deep-dive reference docs (3,650 lines)
+│       │   ├── project-scaffolding.md  # Project setup, structure, build config
+│       │   ├── manifest-v3.md          # Manifest config, permissions, CSP, i18n
+│       │   ├── chrome-apis.md          # 12 Chrome API references with examples
+│       │   ├── messaging-patterns.md   # Cross-context communication patterns
+│       │   ├── ui-surfaces.md          # All 6 UI surfaces with code examples
+│       │   ├── testing.md              # Vitest setup, mocks, testing strategies
+│       │   ├── security.md             # CSP, sanitization, common vulnerabilities
+│       │   └── publishing.md           # Packaging, CWS submission, updates
+│       │
+│       └── evals/
+│           └── evals.json             # Test prompts for skill evaluation
 │
-└── evals/
-    └── evals.json                     # Test prompts for skill evaluation
+├── README.md
+└── LICENSE
 ```
 
 ### How the Skill Loads
@@ -118,7 +134,7 @@ The skill teaches Claude the four execution contexts of a Chrome extension and w
 
 ## What the Skill Covers
 
-### Core Skill File (`SKILL.md`)
+### Core Skill File (`skills/chrome-extension/SKILL.md`)
 
 The main skill file that Claude loads when it recognizes a Chrome extension task:
 
@@ -136,7 +152,7 @@ Each reference file is a deep-dive on a specific topic. Claude reads them select
 
 ---
 
-#### `references/project-scaffolding.md` (454 lines)
+#### `skills/chrome-extension/references/project-scaffolding.md` (454 lines)
 
 Everything needed to set up a new extension project.
 
@@ -199,7 +215,7 @@ src/
 
 ---
 
-#### `references/manifest-v3.md` (424 lines)
+#### `skills/chrome-extension/references/manifest-v3.md` (424 lines)
 
 Complete Manifest V3 configuration reference.
 
@@ -224,7 +240,7 @@ Complete Manifest V3 configuration reference.
 
 ---
 
-#### `references/chrome-apis.md` (625 lines)
+#### `skills/chrome-extension/references/chrome-apis.md` (625 lines)
 
 Practical reference for 12 Chrome APIs, each with working code examples.
 
@@ -255,7 +271,7 @@ Each API section includes:
 
 ---
 
-#### `references/messaging-patterns.md` (501 lines)
+#### `skills/chrome-extension/references/messaging-patterns.md` (501 lines)
 
 Cross-context communication — the most complex and error-prone part of extension development.
 
@@ -279,7 +295,7 @@ The bridge uses a random nonce (one-time code) so that other scripts on the page
 
 ---
 
-#### `references/ui-surfaces.md` (646 lines)
+#### `skills/chrome-extension/references/ui-surfaces.md` (646 lines)
 
 Detailed guide for all 6 extension UI surfaces.
 
@@ -309,7 +325,7 @@ Each surface includes:
 
 ---
 
-#### `references/testing.md` (454 lines)
+#### `skills/chrome-extension/references/testing.md` (454 lines)
 
 Testing Chrome extensions with Vitest and jsdom.
 
@@ -327,7 +343,7 @@ Testing Chrome extensions with Vitest and jsdom.
 
 ---
 
-#### `references/security.md` (280 lines)
+#### `skills/chrome-extension/references/security.md` (280 lines)
 
 Extension security best practices and common vulnerabilities.
 
@@ -347,7 +363,7 @@ Extension security best practices and common vulnerabilities.
 
 ---
 
-#### `references/publishing.md` (266 lines)
+#### `skills/chrome-extension/references/publishing.md` (266 lines)
 
 From build to Chrome Web Store.
 
@@ -429,7 +445,7 @@ The skill was tested against 3 realistic prompts with side-by-side comparison (w
 
 ### Adding New Chrome APIs
 
-Create a new section in `references/chrome-apis.md` following the existing pattern:
+Create a new section in `skills/chrome-extension/references/chrome-apis.md` following the existing pattern:
 
 ```markdown
 ## New API Name {#new-api}
@@ -445,7 +461,7 @@ Create a new section in `references/chrome-apis.md` following the existing patte
 
 ### Adding New UI Surfaces
 
-Add a new section in `references/ui-surfaces.md` with:
+Add a new section in `skills/chrome-extension/references/ui-surfaces.md` with:
 - Manifest configuration
 - HTML template
 - React and Vanilla JS examples
@@ -453,11 +469,11 @@ Add a new section in `references/ui-surfaces.md` with:
 
 ### Modifying Principles
 
-Edit the "Key Principles" section in `SKILL.md`. Each principle is numbered and self-contained.
+Edit the "Key Principles" section in `skills/chrome-extension/SKILL.md`. Each principle is numbered and self-contained.
 
 ### Adjusting the Default Stack
 
-Edit `SKILL.md` Step 2 ("Scaffold the Project") and `references/project-scaffolding.md` to change the recommended build tools, frameworks, or project structure.
+Edit `skills/chrome-extension/SKILL.md` Step 2 ("Scaffold the Project") and `skills/chrome-extension/references/project-scaffolding.md` to change the recommended build tools, frameworks, or project structure.
 
 ---
 
@@ -465,11 +481,11 @@ Edit `SKILL.md` Step 2 ("Scaffold the Project") and `references/project-scaffold
 
 Contributions are welcome. When adding content:
 
-1. Keep `SKILL.md` under 500 lines — it loads into context every time the skill triggers
-2. Put detailed content in `references/` — these load on demand
+1. Keep `skills/chrome-extension/SKILL.md` under 500 lines — it loads into context every time the skill triggers
+2. Put detailed content in `skills/chrome-extension/references/` — these load on demand
 3. Include working code examples — Claude learns patterns better from examples than from descriptions
 4. Follow the existing structure — each reference file has a table of contents with anchor links
-5. Test with real prompts — add test cases to `evals/evals.json`
+5. Test with real prompts — add test cases to `skills/chrome-extension/evals/evals.json`
 
 ---
 

@@ -1,0 +1,26 @@
+{
+  "name": "chrome-extension",
+  "description": "Build Chrome extensions with Manifest V3. Covers scaffolding, content scripts, background service workers, all UI surfaces (popup, sidepanel, options, devtools, new tab, injected UI), 12+ Chrome APIs, cross-context messaging, testing, security, and Chrome Web Store publishing. Supports React, Vanilla JS, and Web Components with modular architecture.",
+  "version": "1.0.0",
+  "author": {
+    "name": "rheav",
+    "url": "https://github.com/rheav"
+  },
+  "category": "development",
+  "license": "MIT",
+  "keywords": [
+    "chrome-extension",
+    "browser-extension",
+    "manifest-v3",
+    "crxjs",
+    "vite",
+    "content-scripts",
+    "service-worker",
+    "chrome-apis",
+    "sidepanel",
+    "popup",
+    "web-components"
+  ],
+  "homepage": "https://github.com/rheav/chrome-extension-skill",
+  "repository": "https://github.com/rheav/chrome-extension-skill"
+}
