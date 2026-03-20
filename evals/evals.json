@@ -1,0 +1,23 @@
+{
+  "skill_name": "chrome-extension",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build me a chrome extension that highlights all links on a page and counts them. When I click the extension icon, a popup should show the link count for the current page. The content script should add a yellow highlight to every <a> tag. Use vanilla JS, no framework needed.",
+      "expected_output": "A working Chrome MV3 extension with manifest.json, content script that highlights links, popup that displays count, proper permissions",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want a chrome extension with a sidepanel that shows me all the network requests the current page is making in real-time. It should capture fetch and XHR calls, show the URL, method, status code, and response time. Use React for the sidepanel UI. Set up with Vite and CRXJS.",
+      "expected_output": "A Chrome MV3 extension with MAIN world content script intercepting fetch/XHR, bridge to ISOLATED world, background service worker routing, React sidepanel with request list, Vite+CRXJS build setup",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Create a simple chrome extension that saves text I select on any page and lets me see my saved clips in a popup. I should be able to right-click selected text and choose 'Save to Clips' from a context menu. The popup should list all saved clips with a delete button for each. Use vanilla JS.",
+      "expected_output": "A Chrome MV3 extension with context menu integration, chrome.storage for persistence, content script for text selection, popup listing saved clips with delete functionality",
+      "files": []
+    }
+  ]
+}
